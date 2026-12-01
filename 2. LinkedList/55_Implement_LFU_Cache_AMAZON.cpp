@@ -69,6 +69,7 @@ class List{
 
         // Constructor
         List(){
+            
             head = new Node(0, 0); 
             tail = new Node(0,0); 
             head->next = tail;
