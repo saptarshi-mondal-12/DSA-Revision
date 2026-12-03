@@ -39,6 +39,20 @@ For any chosen value mid, we can efficiently compute:
     How many elements in the matrix are ≤ mid
 This can be done in O(n) time by starting from the bottom-left corner and eliminating whole rows or columns at once.
 
+Start from bottom-left corner:
+    If matrix[row][col] ≤ mid
+        → all elements above it in that column are also ≤ mid so add row + 1 to count, move right
+    Else
+        → the current value and the value below it are too large, so move up and find a smaller value
+
+After getting the count 
+    if count >= k, the kth smallest value is mid, so move left: high = mid
+    if count < k, mid is too small so move the search rangwe right: low = mid + 1
+
+
+
+
+
 Decision Logic
 
 If count(≤ mid) < k
