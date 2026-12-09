@@ -49,7 +49,7 @@ vector<string> decode(string& s) {
         // Find '#'
         int j = i;
         while (s[j] != '#') {
-            j++;
+            j++; 
         }
         // Get length
         int len = stoi(s.substr(i, j - i));
