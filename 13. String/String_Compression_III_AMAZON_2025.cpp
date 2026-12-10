@@ -32,20 +32,18 @@ For prefix "bb", append "2" followed by "b" to comp.
 class Solution {
 public:
     string compressedString(const std::string& word) {
-        int n = word.length();
-        std::string result = "";
-
-        int count = 1;
-        for (int i = 1; i < n; ++i) {
-            if (word[i - 1] == word[i] && count < 9) {
+        int n = word.size();
+        string result = "";
+        int i = 0;
+        while(i < n){
+            char ch = word[i];
+            int count = 0;
+            while(i < n && word[i] == ch && count < 9){
                 count++;
-            } else {
-                result += std::to_string(count) + word[i - 1];
-                count = 1;
+                i++;
             }
+            result += to_string(count) + ch;
         }
-
-        result += std::to_string(count) + word[n - 1];
         return result;
     }
 };

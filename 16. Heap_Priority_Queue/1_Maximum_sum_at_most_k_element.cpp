@@ -19,6 +19,21 @@ Explanation:From the first row, we can take at most 2 elements. The element take
 */
 
 long long maxSum(vector<vector<int>>& grid, vector<int>& limits, int k) {
+    // Time complexity: O(r*c + r*c*log(c) + s*log(s) + k*log(s))
+    // Space complexity: O(c + s)
+
+    /* 
+    r = number of rows
+    c = number of columns
+    s = sum of all limits[i]
+    k = number of elements to extract from the priority queue
+
+    Step 1: Copying elements into the temporary vector - O(r×c)
+    Step 2: Sorting each row - O(r×clogc)
+    Step 3: Inserting elements into the priority queue - O(slog(s))
+    Step 4: Extracting k elements from the priority queue - O(klog(s))
+    */
+
     int n=grid.size();
     int m=grid[0].size();
 

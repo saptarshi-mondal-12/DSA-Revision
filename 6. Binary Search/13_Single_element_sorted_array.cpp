@@ -60,6 +60,7 @@ int optimal_singleNonDuplicate(int n, int arr[]){
     /* left half - (even, odd) -> element is on right half -> eleminate left half
        right half - (odd, even) -> element is on left half -> eleminate right half
     */
+    1 1 2 2 3 4 4 8 8
 
     // if single element
     if(n==1) return arr[0];
