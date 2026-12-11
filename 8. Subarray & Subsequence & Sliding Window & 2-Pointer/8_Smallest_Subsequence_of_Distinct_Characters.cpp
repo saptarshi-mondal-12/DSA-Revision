@@ -2,7 +2,7 @@
 #include<bits/stdc++.h>
 using namespace std;
 
-/* Smallest Subsequence of Distinct Characters
+/* Smallest Subsequence of Distinct Characters - AMAZON 2026
 
 Given a string s, return the lexicographically smallest subsequence of s that 
 contains all the distinct characters of s exactly once.
@@ -23,6 +23,7 @@ the smallest in lexicographical order among all possible results.
 */
 
 void smallestSubsequence(string s){
+    // If the current character is smaller than the stack's top character, remove the stack's top character only if it appears again later.
     int hash[26]={0};
     int n=s.size();
     for(int i=0;i<n;i++){

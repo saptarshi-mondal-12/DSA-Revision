@@ -94,7 +94,7 @@ void optimal_findPeakGrid(vector<vector<int>>matrix, int n, int m){
             result[1]=mid;
             break;
         }
-        else if(matrix[maxRowIndex][mid] < left){
+        else if(matrix[maxRowIndex][mid] < left){ // means left side has greater value, so we will search in left side, so elements in right side
             high=mid-1;
         }else{
             low=mid+1;
