@@ -2,7 +2,12 @@
 #include<bits/stdc++.h>
 using namespace std;
 
-/* Find out how many times the array has been rotated
+/* Find out how many times the array has been rotated 
+
+
+HINT = JUST FIND THE INDEX OF MINIMUM ELEMENT IN THE ARRAY
+
+
 
 Given an integer array arr of size N, sorted in ascending order (with distinct values). 
 Now the array is rotated between 1 to N times which is unknown. Find how many times the array has been rotated. 
