@@ -184,6 +184,7 @@ void quickSort(int arr[], int low, int high){
     quickSort(arr,pivot+1,high);
 
     // Q. why quick sort is preferred over merge sort for sorting arrays.
+    // Q. Explain Quick Sort and its time complexity.
     // Q. why merge sort is preferred over quick sort for linkedList
 }
 

@@ -2,7 +2,7 @@
 #include<bits/stdc++.h>
 using namespace std;
 
-/* Smallest Subsequence of Distinct Characters - AMAZON 2026
+/* Smallest Subsequence of Distinct Characters or Remove Duplicate Letters- AMAZON 2026
 
 Given a string s, return the lexicographically smallest subsequence of s that 
 contains all the distinct characters of s exactly once.
