@@ -22,6 +22,8 @@ Explanation: Sorting matrix elements gives us [2, 3, 4, 4, 6, 7, 7, 9, 10]. Henc
 Input: mat = [[3], [4], [8]]
 Output: 4
 Explanation: Sorting matrix elements gives us [3, 4, 8]. Hence, 4 is median.
+
+intuition - Search on nos not on index . like how many no is <= mid 
 */
 
 int brute_median(vector<vector<int>> matrix)
