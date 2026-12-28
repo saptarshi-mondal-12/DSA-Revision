@@ -2,7 +2,9 @@
 #include<bits/stdc++.h>
 using namespace std;
 
-/* Q. Meeting rooms - Find minimum meeting rooms - Amazon 2 times
+/* Q. Meeting rooms - Find minimum meeting rooms - Amazon 2 times  
+
+SAME Q. Minimum Platforms
 
 Given two arrays start[] and end[] such that start[i] is the starting time of ith meeting and end[i] is the ending time of ith meeting. Task is to find minimum number of rooms required to attend all meetings.
 
@@ -18,6 +20,68 @@ Output: 2
 Explanation: 1st and 2nd meetings can be attended at one room but for 3rd meeting another room is required.
 
 
+
+We don't care about the order of MEETINGS. We care about how many MEETINGS are present at the time simultaneously.
+We need to find the minimum number of rooms required to conduct all meetings without any overlap.
+
+1. Intuition – Why do we sort?
+The first observation is:
+
+We don't care about the original order of meetings. We care about how many meetings are happening simultaneously at any given time.
+
+So, we sort both arrays independently:
+
+Sort start[] to process meeting start times in chronological order.
+
+Sort end[] to process meeting end times in chronological order.
+
+Why?
+
+Because we want to know which event happens next: a new meeting starts or an existing meeting ends.
+
+2. Two-pointer approach
+We use two pointers:
+
+i points to the next meeting's starting time.
+
+j points to the next meeting's ending time.
+
+We also maintain two variables:
+
+rooms – tracks the currently occupied rooms.
+
+ans – tracks the maximum number of rooms required at any point.
+
+Now compare start[i] and end[j].
+
+Case 1: start[i] < end[j]
+
+A new meeting starts before the earliest ongoing meeting ends.
+
+We need one additional room.
+
+Increment rooms.
+
+Move i forward.
+
+Case 2: start[i] >= end[j]
+
+An existing meeting has ended before or exactly when the next meeting starts.
+
+We can reuse that room.
+
+Decrement rooms.
+
+Move j forward.
+
+Since a meeting can start at exactly the time another meeting ends, we use >= in the second condition.
+
+After every operation, update:
+
+
+cpp
+ans = max(ans, rooms);
+Finally, return ans.
 -----------------------------------------------------------------------------------------------------------------------------------------
 
 NOTE : LEARN CUSTOM COMPRATOR 
