@@ -26,6 +26,12 @@ Critical moment (intuition of LCA):
     So the current node is the split point → LCA.
 
 
+1. Every node asks its left and right children: "Did you find either target?
+2. If neither child finds anything, return NULL.
+3. If only one child finds something, pass that result upward.
+4. If both children find something, the current node is the LCA.
+
+
 */
 
 #include<iostream>
