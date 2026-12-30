@@ -63,7 +63,18 @@ int sumRootToLeaf(Node* root) {
     // Time complexity: O(n)
     // Space complexity: O(h)
     
-    // Intuition: 
+    /*Intuition: I need to calculate the decimal value of every root-to-leaf path, where each node represents a binary digit. Instead of storing the path as a string and converting it to           decimal when I reach a leaf, I can construct the decimal value while traversing the tree using DFS. To do that, 
+     I'll maintain a variable currentSum that stores the binary number formed so far
+
+    Whenever I visit a new node, I need to append its binary digit to the number I've constructed so far
+    Since this is a binary number, appending a digit is equivalent to multiplying the existing number by 2 and adding the new digit.
+    currSum = 0
+    newSum = currentSum × 2 + node value
+    First node (1), 0 × 2 + 1 , 1
+    Second node (0), 1 × 2 + 0, 2
+    Third node (1), 2 × 2 + 1, 5
+    So the binary number 101 becomes decimal 5
+   */
     return solve(root, 0);
 }
 
